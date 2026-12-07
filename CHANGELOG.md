@@ -1,5 +1,17 @@
 # 変更履歴
 
+## v1.1.2 (2026-12-07)
+
+### 不具合修正（Chromeで公文書XMLが表示できない）
+- 症状: Chromeで「XSL変換に失敗(XSLTProcessor is not defined)のため原文を表示」となり、公文書XMLが整形表示されない。
+- 原因: Chrome 158（2026-11-17）以降、ブラウザ標準のXSL変換機能（`XSLTProcessor`）が削除されたため。公文書の仕様変更ではない。
+- 対応: XSL変換エンジン `xslt-polyfill` v1.0.38（libxslt/libxml2 の WebAssembly 版、BSD-3-Clause）を index.html に埋め込み。
+  - ブラウザに標準の変換機能がない場合だけ使用する（Firefox など標準機能があるブラウザでは従来どおり標準機能を使う）。
+  - 外部通信は行わず、完全オフラインで動作する。
+- 「納品データ生成」タブのXMLのPDF保存も同じ原因で、エラー表示なしに原文のまま印刷されていたため、あわせて修正。
+- ライセンス表示として `THIRD_PARTY_LICENSES.txt` を追加。
+- index.html のファイルサイズが約1.4MB増加。
+
 ## v1.1.1 (2026-07-09)
 
 ### 対象範囲
